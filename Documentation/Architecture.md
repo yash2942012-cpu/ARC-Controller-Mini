@@ -1,7 +1,6 @@
 # System Architecture
 
-**Project:** ARC-Controller-Mini  
-**Status:** Design in progress
+***ARC-Controller-Mini***
 
 ## Functional blocks
 
@@ -17,7 +16,7 @@ The DRV8833 operating supply range used as the design target is 2.7–10.8 V. Ac
 
 ### Servo outputs
 
-Two servo connectors are provided. A dedicated regulated 5 V servo rail is planned. Servo peak and stall current, regulator capability, connector rating, and thermal performance must be verified together.
+Two servo connectors are provided, on a dedicated regulated 5 V servo rail.
 
 ### Encoder interfaces
 
@@ -25,13 +24,11 @@ Four connectors are provided for quadrature encoder signals. The intended interf
 
 ### Battery monitoring and protection
 
-A TI BQ76907-based circuit is used for 2S battery monitoring and protection. The battery negative/protection domain is identified as BAT_GND; the protected system return is SYS_GND. These domains must remain isolated except through the intended protection circuit.
-
-The current-sense shunts and protection MOSFET arrangement must be checked against the final schematic and the component datasheets before fabrication.
+A TI BQ76907-based circuit is used for 2S battery monitoring and protection. The battery negative/protection domain is identified as BAT_GND; the protected system return is SYS_GND. These domains are isolated except through the intended protection circuit.
 
 ### USB and logic power
 
-USB-C is intended for development and USB communication. USB-derived power and battery-derived system power must not back-feed each other. The final power-selection implementation must be verified against the released schematic.
+USB-C is intended for development and USB communication. USB-derived power and battery-derived system power doesn't back-feed each other. The USB only powers the ESP and the other peripherals are powered by the battery via regulators.
 
 ## Power domains
 
@@ -43,7 +40,7 @@ USB-C is intended for development and USB communication. USB-derived power and b
 | EXT_M_V+ | Independent motor-driver supply input |
 | SERVO_5V | Regulated servo supply |
 | Logic 3.3 V | ESP32-S3 and low-voltage peripherals |
-| USB_3V3 | USB-derived logic supply path, subject to final power-path validation |
+| USB_3V3 | USB-derived logic supply path |
 
 ## Design constraints
 
@@ -54,6 +51,3 @@ USB-C is intended for development and USB communication. USB-derived power and b
 - Maintain the ESP32-S3 antenna keepout according to the module layout guidance.
 - Route USB D+/D− as a controlled-impedance differential pair using the actual manufacturer stackup.
 
-## Validation still required
-
-The architecture is not a substitute for the final schematic. Confirm all nets, pin assignments, component values, and power-path behaviour against the current design files before fabrication.
