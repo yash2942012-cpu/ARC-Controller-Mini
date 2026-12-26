@@ -5,7 +5,7 @@
   <em>A modular robotics controller built around the ESP32-S3.</em>
 </p>
 
-<img width="434" height="334" alt="Screenshot 2026-12-25 182647" src="https://github.com/user-attachments/assets/0f692cdd-c133-40de-91ca-eff46b2e9b87" />
+<img width="1000" height="700" alt="Screenshot 2026-12-25 191546" src="https://github.com/user-attachments/assets/3a16f6d6-1bd3-4a27-b0c8-c5fde7394560" />
 
 
 ARC-Controller-Mini is a compact, four-layer robotics controller PCB designed for small mobile robots and experimental mechatronics projects. It is based on an ESP32-S3 module and brings motor control, servo outputs, encoder inputs, battery monitoring, and expansion connections onto one board.
